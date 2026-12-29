@@ -1,0 +1,8 @@
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.log text eol=lf
+*.xz binary
+*.pdf binary
+*.pyz binary
+BTBMS-omegaY-reader.html -text -diff linguist-generated=true

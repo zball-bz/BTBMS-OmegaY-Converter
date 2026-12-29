@@ -1,0 +1,312 @@
+"""共享高行的双向换算，检查首差、费用的内层支撑和实际分支。"""
+
+from collections import Counter
+from random import Random
+from time import perf_counter
+from low.native_bt import bt_step, _word, _prefix, show_bt, parse_bt
+from full.embedding import bt_standard
+from full import (
+    weak_y as w,
+    template_self as ts,
+    double_code as dc,
+    template_y_weak as yy,
+)
+from full.weak_y import step
+from full.template_natural_checks import anchors
+from . import (
+    terminal_type as tt,
+    delta_letters as a,
+    delta_letters_caps as cap,
+    single_jump as ws,
+)
+from .elevated import bare
+
+
+def zeros(p, n):
+    return bare(p) * n
+
+
+def charge(r, x, z, d):
+    if d and r.randrange(2) == 0:
+        return (bare(z),) * r.randint(1, 3)
+    if d and r.randrange(2) == 0:
+        return (bare(z, x),) * r.randint(1, 3)
+    if not d:
+        return (bare(z, x),) if r.randrange(3) else ()
+    keys = sorted(
+        (charge(r, x, z + 1, d - 1) for _ in range(r.randint(1, 3))), reverse=True
+    )
+    return (((z, ()),) + tuple((x, h) for h in keys),) + (
+        (bare(z),) * r.randrange(2) if r.randrange(4) == 0 else ()
+    )
+
+
+def rows(n, seed):
+    r = Random(seed)
+    for _ in range(n):
+        j = r.randint(2, 4)
+        t = ((),)
+        for i in range(1, j + 2):
+            for _ in range(14):
+                p, x = i - 1, 0
+                if i > 1:
+                    p = r.choice((1, i - 1, r.randrange(i)))
+                    x = r.choice((0, p, r.randrange(p + 1)))
+                ch = sorted(
+                    (
+                        charge(
+                            r, x, i, (r.randint(1, 3) if i == 1 else r.randint(0, 2))
+                        )
+                        for _ in range(r.randint(1, 2))
+                    ),
+                    reverse=True,
+                )
+                c = tuple((p, h) for h in ch)
+                if i > 1:
+                    typ = r.randrange(10)
+                    if typ < 3:
+                        c += ((x, charge(r, x, i, 1)),)
+                    elif typ < 6:
+                        c = bare(i - 1) + c
+                    elif typ == 6:
+                        c = zeros(p, r.randint(1, 6))
+                b = t + (c,)
+                if b < a.B_TOP and bt_standard(b):
+                    t = b
+                    yield t
+                    break
+            else:
+                break
+        if len(t) < 2:
+            continue
+        for _ in range(r.randint(1, 3)):
+            m = len(tuple(_word(t)))
+            if m < 5:
+                break
+            t = bt_step(_prefix(t, r.randint(3, m)), r.randint(1, 3))
+            m = len(tuple(_word(t)))
+            if m > 80:
+                t = _prefix(t, 65)
+            if len(t) >= 2:
+                yield t
+
+
+def payments(n=1800, seed=948, upto=70):
+    c = Counter()
+    start = perf_counter()
+    seen = {}
+    for b in rows(n, seed):
+        if b in seen:
+            continue
+        try:
+            if () in b[1:]:
+                continue
+            z = cap.inflate(b)
+            assert cap.deflate(z) == b
+            sz = len(tuple(_word(z)))
+            c["maxcap"] = max(c["maxcap"], sz)
+            c["cap"] += 1
+            if sz > upto:
+                continue
+            if c["cap"] % 200 == 0:
+                print(c, perf_counter() - start, flush=True)
+            if upto > 0:
+                y = a.invert(b)
+                c["maxlen"] = max(c["maxlen"], len(y))
+                c["rt"] += 1
+                seen[b] = y
+                if len(y) <= 60:
+                    v = ws.predict(y)
+                    if v != b:
+                        raise ValueError(("diff", y, show_bt(v)))
+                    c["agree"] += 1
+        except Exception as ex:
+            print("FAIL", show_bt(b), str(ex)[:400], flush=True)
+            raise
+    assert [seen[t] for t in sorted(seen)] == sorted(set(seen.values()))
+    print(c, perf_counter() - start)
+
+
+def headers(n=25000, seed=1701, labels=False):
+    r = Random(seed)
+    seen = {}
+    counts = Counter()
+    rng = Random(seed + 1)
+    if labels:
+        tbl = anchors()
+        for u in [(1, 3, 8), (1, 3, 8, 9), a.Y_TOP]:
+            tbl[u] = a.predict(u)
+        ys = sorted(tbl)
+        inv = {t: y for y, t in tbl.items()}
+    roots = [
+        (4, 9, 22, 35, 40),
+        (4, 9, 22, 35, 39),
+        (4, 9, 22, 35, 38),
+        (4, 9, 22, 35, 36),
+        (4, 9, 22, 35),
+        (4, 9, 22, 34),
+        (4, 9, 22, 33),
+    ]
+    for k in range(n):
+        d = r.choice(roots)
+        for _ in range(r.randint(2, 16)):
+            t = r.choice(d[1:])
+            v = r.choice(
+                (
+                    d[-1] + 1,
+                    t + r.randint(0, 5),
+                    t,
+                    t + 2,
+                    t + 3,
+                    t + 4,
+                    r.randint(8, d[-1] * 2 + 1),
+                    d[-1] - 1,
+                    2 * d[-1] - t,
+                    2 * d[-1] - t - 1,
+                    2 * d[-1] + 1,
+                )
+            )
+            if v < 8:
+                continue
+            z = d + (v,)
+            if z >= a.Y or not ts.py.internal((1, 2) + z):
+                continue
+            d = z
+        h = ts.rename(
+            False,
+            d,
+            {e: ts.epsilon(False, i) for i, e in enumerate(ts.leaves(False, d))},
+        )
+        if h in seen:
+            continue
+        counts["all"] += 1
+        if counts["all"] % 1000 == 0:
+            print(counts, flush=True)
+        try:
+            b = a.translate(h)
+            assert a.translate(b, True) == h
+            seen[h] = b
+            if ts.stable(False, h):
+                counts["self"] += 1
+            if labels:
+                z = tt.letter(False, h)
+                if z not in (None, "*"):
+                    z = ts.epsilon(True, ts.index(False, z))
+                assert tt.letter(True, b) == z
+                for side, l in [(True, b), (False, h)]:
+                    for f in ts.walk(dc.tree(side, l)):
+                        assert tt.letter(side, f) == tt.via_lift(side, f)
+                        counts["terminal"] += 1
+                q = yy.code((1, 2) + h, check=False)
+                names = sorted(set(yy.names(q)))
+                if names and len(names) <= len(ys):
+                    codes = dict(zip(names, sorted(rng.sample(ys, len(names)))))
+                    d2 = yy.build(q, codes)[2:]
+                    b2 = a.translate(d2, False, tbl.__getitem__)
+                    assert a.translate(b2, True, inv.__getitem__) == d2
+                    good = dc.admissible(False, (d2,))
+                    assert dc.admissible(True, (b2,)) == good
+                    counts["ok" if good else "rejected"] += 1
+            if len(h) < 15 and counts["all"] % 4 == 0:
+                y = ts.crown(dc.decode(False, (h,)))
+                e = ws.predict(y)
+                if e != dc.decode(True, (b,)):
+                    raise ArithmeticError(
+                        "disagree", y, show_bt(e), show_bt(dc.decode(True, (b,)))
+                    )
+                counts["agree"] += 1
+        except Exception as ex:
+            print("FAIL", h, str(ex)[:260], flush=True)
+            raise
+    assert [seen[t] for t in sorted(seen)] == sorted(set(seen.values()))
+    print("done", counts)
+
+
+def samples(rng, n):
+    for _ in range(n):
+        y = step(a.Y_TOP, rng.randint(1, 6))
+        for j in range(rng.randint(2, 10)):
+            if len(y) < 3:
+                break
+            y = step(y, rng.randint(1, 3))
+            if len(y) > 35 or rng.randrange(5) == 0:
+                y = y[: rng.randint(3, min(30, len(y)))] if len(y) >= 3 else y
+            yield False, y
+        b = bt_step(a.B_TOP, rng.randint(1, 6))
+        for j in range(rng.randint(2, 9)):
+            if len(b) < 2:
+                break
+            b = bt_step(b, rng.randint(1, 3))
+            if len(tuple(_word(b))) > 65:
+                b = _prefix(b, rng.randint(16, 61))
+            yield True, b
+
+
+def native(n=1200, seed=875):
+    seen = {}
+    c = Counter()
+    for bt, v in samples(Random(seed), n):
+        v0 = tuple(v)
+        try:
+            t = a.get(bt).value(v0)
+            assert a.get(not bt).value(t) == v0
+        except:
+            print("FAIL", bt, show_bt(v0) if bt else v0, flush=True)
+            raise
+        y, b = (t, v0) if bt else (v0, t)
+        if y not in seen:
+            assert bt_standard(b)
+            seen[y] = b
+            c["bt" if bt else "y"] += 1
+    assert [seen[y] for y in sorted(seen)] == sorted(set(seen.values()))
+    return c
+
+
+def examples():
+    assert a.predict(a.Y_TOP) == a.B_TOP
+    assert a.invert(a.B_TOP) == a.Y_TOP
+    cases = [
+        "(0)(1^(2,1^(3,1),1^(3)(3)(3),1^(3)),1^(2,1)(2,1)(2,1))",
+        "(0)(1^(2,1^(3,1^(4,1)),1^(3,1^(4,1))))",
+        "(0)(1^(2,1),1^(2,1),1^(2,1),1^(2,1),1^(2,1),1^(2)(3)(3),1^(2)(3)(3),1^(2)(2),1)(2^(3,1),2^(3))(3^(4,3),3^(4,3),3^(4,3),3^(4,3))(4^(5,4),4^(5,4),4^(5,4),4^(5,4))",
+        "(0)(1^(2,1),1^(2),1^(2),1^(2),1^(2))(2^(3,2),2,2,2,2,2,2)(3^(4,2),3^(4),3)(4,3^(5,1),3)(5,2^(6,2))",
+        "(0)(1^(2,1^(3)(3),1^(3)(3),1^(3))(2),1^(2))",
+        "(0)(1^(2,1^(3,1)),1^(2,1^(3)))",
+        "(0)(1^(2,1^(3,1),1,1),1^(2,1))(2^(3,2^(4)(4))(3),2^(3,2))",
+        "(0)(1^(2,1^(3)(3)(3),1^(3)(3)(3),1^(3)),1^(2,1,1))",
+        "(0)(1^(2,1^(3,1),1^(3,1)),1^(2))(2,2,2,2)(3,3)(4^(5,4^(6,4),4),4^(5)(5)(5))",
+    ]
+    for x in cases:
+        b = parse_bt(x)
+        y = a.invert(b)
+        assert a.predict(y) == b == ws.predict(y)
+    for j in range(1, 12):
+        b = bt_step(a.B_TOP, j + 1)
+        v = w.step(a.Y_TOP, j)
+        assert b < a.predict(v) < bt_step(a.B_TOP, j + 2)
+        assert (
+            w.step(a.Y_TOP, j - 1)
+            < a.invert(bt_step(a.B_TOP, j + 1))
+            < w.step(a.Y_TOP, j)
+        )
+    return True
+
+
+def support(n=5000, seed=1781):
+    headers(n, seed, True)
+
+
+if __name__ == "__main__":
+    import sys
+
+    p = sys.argv[1:] or ["examples"]
+    op = dict(
+        examples=examples,
+        support=support,
+        native=native,
+        headers=headers,
+        payments=payments,
+    )[p[0]]
+    out = op(*map(int, p[1:]))
+    if out is not None:
+        print(out)

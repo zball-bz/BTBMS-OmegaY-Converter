@@ -1,0 +1,17 @@
+rows 3533093
+progress 4000
+progress 244000
+progress 484000
+progress 724000
+progress 964000
+progress 1204000
+progress 1444000
+progress 1684000
+progress 1924000
+progress 2164000
+progress 2404000
+progress 2644000
+progress 2884000
+progress 3124000
+progress 3364000
+{'edges': 3533093, 'extra adjacent': 1537002, 'extra edges': 1537002, 'extra right level': 1537002, 'new': 1537005, 'new maximum': 3, 'second compressed': 1024669}
