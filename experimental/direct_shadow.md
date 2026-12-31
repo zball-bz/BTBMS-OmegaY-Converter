@@ -1,5 +1,7 @@
 # 第一根的低地址与两枚保留实号
 
+记 \(\operatorname{cut}_i(a,b)\) 为将第 \(i\) 表内的 \(a\) 按上界 \(b\) 作[有限截断](../full/address_cut.md)。
+
 前一篇[第一整行的真延长](direct_seam.md)直接把本地的第二根放到 BT 第 0 位，足够表示以它为第一实号的价格。本篇要在费用中用到第一根**自己的**实号。出现两列额外的前段，然后从下一枚付整价的孩子继续。反向见[对第一实号的检验和转交](direct_shadow_lower.md)。以下是纸面推导，须和所引选择、模拟稿一同复核。
 
 ## 1. 输入和输出
@@ -15,7 +17,7 @@
 用每个后继位置 \(g_i\) 自己的号替换 \(\mu\) 中的 \(g_1\)（如果出现），得 \(\mu_i\)。给 \(a\ge1\) 定义
 \[
        A_{g_i}=(H,Q,\mu_1,\ldots,\mu_{i-1})\quad(1\le i\le a),\qquad
-       A_{\rm end}=(\min(H,\lfloor\sigma\rfloor_p),\sigma,
+       A_{\rm end}=(\operatorname{cut}_p(H,\sigma),\sigma,
                                    \mu_1,\ldots,\mu_a).             \tag{1}
 \]
 在 \(q\) 上的严格前驱写成 \(\theta=\lfloor\sigma\rfloor_q^-\)。该号的早格恰为 \(H\)，所以 \(\theta\) 也可以是 \(H\)，当且仅当 \(\sigma=(q,0)\)。尤其 \(\theta\ge\lfloor\mu\rfloor_q\)。不含 \(g_1\) 的 \(\mu\) 称普通，含它的称自付。若自付，\(\mu_i\) 随号严格增加而始终在 \(\sigma\) 以下。用 \(m=a\) 于普通，用 \(m=1\) 于自付。

@@ -1,5 +1,7 @@
 # 弱 ω-Y 中插入一段没有使用的次数
 
+记 \(\operatorname{cut}_i(a,b)\) 为将第 \(i\) 表内的 \(a\) 按上界 \(b\) 作[有限截断](../full/address_cut.md)。
+
 这里论证[次数压缩](grade_gap.md)在 Y 的原始地址、标准性、普通叶和实头归约上的部分。令 \(k\ge2,\ c\ge1\)。写
 \[
  r(d)=\begin{cases}d&d<k,\\d+c&d\ge k.\end{cases}
@@ -35,9 +37,9 @@
 
 返回的触发只问截面相等。可以逐项沿同一个已匹配的实际前缀比较。所用的移号固定次数，故和 \(r\) 交换。在新间隙的一格，实际要求 \(v\) 要和
 \[
-                 \min(u,\lfloor H\rfloor_{\mathcal L_i})
+                 \operatorname{cut}_i(u,H)
 \]
-比较，其中 \(u,H,v\) 均是共同地址或底号，允许 \(H\) 为复制以后的实号，且 \(v\in\mathcal L_i\) 或为底号。\(v\) 不高于此值等价于 \(v\le u,\ v\le H\)。严格低于还要求存在一条 \(\mathcal L_i\) 的行严格高于 \(v\) 且不超过 \(u,H\)，用可用行引理双向保留。这里仅比较到首差，无须断言下取的具体输出也一定是共同地址。其它格只作共同移号。由[原生复制](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/copy.md)和[返回](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/returns.md)的充要判据即得。
+比较，其中 \(u,H,v\) 均是共同地址或底号，允许 \(H\) 为复制以后的实号，且 \(u,v\in\mathcal L_i\cup\{\bot\}\)。\(v\) 不高于此值等价于 \(v\le u,\ v\le H\)。严格低于还要求存在一条 \(\mathcal L_i\) 的行严格高于 \(v\) 且不超过 \(u,H\)，用可用行引理双向保留。这里仅比较到首差，无须断言下取的具体输出也一定是共同地址。其它格只作共同移号。由[原生复制](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/copy.md)和[返回](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/returns.md)的充要判据即得。
 
 底树只用是否非空，故全部子树的切口不变。在本侧几乎总要比较的“原位实际要求”与“先前某个共同低格的下取”之间，同一证明适用。若原来的下取恰为一个给定共同地址 \(v\)，新侧就恰为 \(rv\)。这比把整个行表上的下取与 \(r\) 无条件交换要弱。
 

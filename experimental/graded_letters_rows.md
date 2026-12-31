@@ -4,7 +4,7 @@
 
 ## 1. 基本约定与同父段
 
-写 \(e(q,z)=A_z(q)\)，\(\mathcal L_q\) 为位置 \(q\) 的可用地址表，\([b]_q\) 为其中不超过 \(b\) 的最大地址。若 \(b\) 太高，无界段实际只需在取小以后使用。记 \(r(a),d(a)\) 为非空地址的末根、末次。实行按地址从小到大读。用到以下原生性质，见[地址与位移](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/addresses.md)及[返回](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/returns.md)。
+写 \(e(q,z)=A_z(q)\)，\(\mathcal L_q\) 为位置 \(q\) 的可用地址表，\(\operatorname{cut}_q(a,b)\) 为将表内的 \(a\) 按任意上界 \(b\) 作[有限截断](../full/address_cut.md)。记 \(r(a),d(a)\) 为非空地址的末根、末次。实行按地址从小到大读。用到以下原生性质，见[地址与位移](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/addresses.md)及[返回](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/returns.md)。
 
 * 对 \(j<q<z\) 有阈值恒等式。具体地，若 \(b\in\mathcal L_j\) 且 \(b\le e(q,z)\)，则 \(e(j,z)\ge b\) 当且仅当 \(e(j,q)\ge b\)。
 * 对 \(q<z\)，\(A_z|q\le_{\rm rev}A_q\)。这里从最晚的旧位置向左比较。
@@ -63,7 +63,7 @@
 \[
  A_F(j)=
  \begin{cases}
-     \min(A_q(j),[H_*]_j)&j<q,\\
+     \operatorname{cut}_j(A_q(j),H_*)&j<q,\\
      H_*&j=q,\\
      \bot&q<j<F .
  \end{cases}                                                       \tag{4}

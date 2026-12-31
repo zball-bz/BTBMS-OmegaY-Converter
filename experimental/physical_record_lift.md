@@ -1,5 +1,7 @@
 # 在 BT 的未用级别以后插入次数，只需改 Y 的严格记录
 
+记 \(\operatorname{cut}_i(a,b)\) 为将第 \(i\) 表内的 \(a\) 按上界 \(b\) 作[有限截断](../full/address_cut.md)。
+
 以下在[整词双射](../PROOF.md)之后使用。设 \(B\) 为真标准 BT 词，\(Y\) 为其 Y 原像。用[支撑界](physical_degree_support.md)中的 \(S,R,D\)，三者都并入 \(0,1\)。固定 \(k\ge3,c\ge1\)，令
 \[
       w=k-1,\qquad b=w+c,\qquad
@@ -88,7 +90,7 @@ BT 的 \(B^f\) 逐层按**级别**换名。纯费 \(L_d\) 变为 \(L_{f(d)}\)，
 程序的 render 不能仅以组末费用相同来决定是否补一棵。在还未补的一个末款位置 \(v\)，根为 \(q\)，末低地址为 \(l\)，给定正价 \(a\)，写 \(t=\ell(a)\)、\(H=l[t]\)。\(a\) 是本父的真正末费，\(l\) 是相应的实际低地址。它们由第 4 节对应，即使 \(a\) 是向紧后的发出者借来的低费也不例外。真正的最低发出数字为
 \[
  N(q,H)=1+m_q(H)+
-       \sum_{i<q}m_i\bigl(\min\{e(i,q),\lfloor H\rfloor_{\mathcal L_i}\}\bigr).
+       \sum_{i<q}m_i\bigl(\operatorname{cut}_i(e(i,q),H)\bigr).
                                                                     \tag{3}
 \]
 这里用当前这份旧表，不是用一张只保留 \(q\) 处的组末累计的表。

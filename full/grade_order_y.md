@@ -2,7 +2,7 @@
 
 本篇讨论无提取 weak magma ω-Y 本身。只保留一列从右向左遇到的**严格新高记录**。任意重排记录真正写到的有限个次数，只要大小关系不变，标准性和比较都不变。若重标可用于所有自然数，另有逐字的分支公式。证明不要求存在跨系统的转换器。
 
-程序 [grade_order_y.py](grade_order_y.py) 中 encode、restore 为记录与数字的互换，rename 作重标，squeeze 按名次压缩，left 给重标的左极限。称 \(\bot\) 为无接触，\(L_j\) 为位置 \(j\) 的可用地址表。使用[祖先表式 (1)、(2)、(5)](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/addresses.md)、[搬移 (8)](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/copy.md)与[返回条件](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/returns.md)。原表的第 \(i\) 列记 \(A_i\)，写 \([A_i]_u\) 表示在各自可用表中截到 \(u\)。
+程序 [grade_order_y.py](grade_order_y.py) 中 encode、restore 为记录与数字的互换，rename 作重标，squeeze 按名次压缩，left 给重标的左极限。称 \(\bot\) 为无接触，\(L_j\) 为位置 \(j\) 的可用地址表。使用[祖先表式 (1)、(2)、(5)](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/addresses.md)、[搬移 (8)](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/copy.md)与[返回条件](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/main/omega-y/normalization/returns.md)。原表的第 \(i\) 列记 \(A_i\)，写 \([A_i]_u\) 表示逐格作[有限截断](address_cut.md)，即 \([A_i]_u(j)=\operatorname{cut}_j(A_i(j),u)\)。
 
 ## 1. 重标哪一些数
 

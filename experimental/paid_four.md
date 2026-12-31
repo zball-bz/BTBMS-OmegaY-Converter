@@ -1,5 +1,7 @@
 # 第三位有正出边时的计价
 
+记 \(\operatorname{cut}_i(a,b)\) 为将第 \(i\) 表内的 \(a\) 按上界 \(b\) 作[有限截断](../full/address_cut.md)。
+
 在下文 \(a=d+3,\ D=d+1,\ H=\binom{a+2}3-a+1\)。
 讨论标准词
 \[
@@ -92,7 +94,7 @@
 
 若 \(\mu=J(z,t)\)，取其在旧两格的投影
 \[
- R=\max_{u=p,g}\min(A_z(u),\lfloor\mu\rfloor_{L_u}),\qquad
+ R=\max_{u=p,g}\operatorname{cut}_u(A_z(u),\mu),\qquad
               W(\mu)=\nu(W(R)L_t).                                  \tag{4}
 \]
 可以有 \(t>\deg R\)。这时直接把 \(L_t\) 拼在低次数后面会写出错误的列。用 \(Z(A,B)\) 表示从 \(B\) 删去与 \(A\) 的最长共同前缀后的词，\(\nu(AZ(A,B))=B\) 对 \(A<B\) 成立。

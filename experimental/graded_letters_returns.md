@@ -1,5 +1,7 @@
 # 任意正次的最大返回及一道新地址间隙
 
+记 \(\operatorname{cut}_i(a,b)\) 为将第 \(i\) 表内的 \(a\) 按上界 \(b\) 作[有限截断](../full/address_cut.md)。
+
 以下只用[真实行](graded_letters_rows.md) §1 的阈值式、反列上界和地址规则。本篇的引理不假定分档候选的保秩性。它们先把所有非平凡的返回缩小到一个位置上的一个相邻正次。文末另列从这些 Y 事实到 BT 充分性的要求。
 
 ## 1. 最大返回以前的一条可达链
@@ -17,7 +19,7 @@
 
 **引理 1。** 总有
 \[
-                      b\le C<a,\qquad [C]_i=b .                    \tag{1}
+                      b\le C<a,\qquad \operatorname{cut}_i(a,C)=b .                    \tag{1}
 \]
 特别，最大返回根不是把所有格的最大值当作可以原样付给 \(i\) 的地址。
 
@@ -66,7 +68,7 @@
 \[
  \begin{split}
  e(\phi r,X)&=\phi e(r,x),\\
- e(j,X)&=\min(e(j,z),[\phi e(i,x)]_j)\qquad(i\le j<z).
+ e(j,X)&=\operatorname{cut}_j(e(j,z),\phi e(i,x))\qquad(i\le j<z).
  \end{split}                                                       \tag{3}
 \]
 第二行在内层复制时也用到，但以下先只看一段。设 \(b\) 是新自由位，即 \(r(b)=i\)，令 \(l=J(i,0)\)，其中 \(b=J(i,t)\)。若 \(b\) 为旧实行，取 \(l=b\)。则对 \(h\in\mathcal L_i\) 有

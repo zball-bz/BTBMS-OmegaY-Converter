@@ -1,5 +1,7 @@
 # 一列一笔时，任意混合次数的直接双向公式
 
+记 \(\operatorname{cut}_i(a,b)\) 为将第 \(i\) 表内的 \(a\) 按上界 \(b\) 作[有限截断](../full/address_cut.md)。
+
 这是[单种高度树](j_trees.md)的推广。先说用法。只看 BTBMS 的**外列**，除空根外每列恰有一笔，允许的高度是
 \[
        J_0(x)=\varnothing,\qquad J_d(x)=[x,x]^{d-1}[x]\quad(d\ge1).
@@ -33,7 +35,7 @@
 \[
  V_p(a,j)=1+\operatorname{mass}_p(h)+
     \sum_{i<p}\operatorname{mass}_i
-               (\min(A_p(i),\lfloor h\rfloor_{L_i})).
+               (\operatorname{cut}_i(A_p(i),h)).
 \]
 这是在 \(p\) 以前按 \(h\) 截短，在 \(p\) 写 \(h\)，其后全空所得的原生保存式。若紧靠 \(p\) 写这个点，行父按定义全为 \(p\)。若中间有别的点，要保证它们的值不小于该数字，才能按同一公式直接跳过。
 

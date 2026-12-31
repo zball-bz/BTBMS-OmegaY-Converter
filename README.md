@@ -6,7 +6,7 @@
 
 下载 HTML 后用浏览器打开即可换算，无需安装。在线托管请解压静态网站 ZIP，保留入口和同级资源目录。
 
-**[Python 研究快照](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY-2026-12-30.zip)** · [Python 单文件程序](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY.pyz) · [中文证明稿 PDF](BTBMS-omegaY.zh-CN.pdf) · [论文离线阅读版](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY-reader.html) · [证明状态](STATUS.md)
+**[Python 研究快照](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY-2026-12-30.zip)** · [Python 单文件程序](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY.pyz) · [中文证明稿 PDF](BTBMS-omegaY.zh-CN.pdf) · [论文离线阅读版](https://github.com/zball-bz/BTBMS-OmegaY-Converter/raw/refs/heads/main/BTBMS-omegaY-reader.html) · [证明状态](STATUS.md) · [§2 有限截断修订](full/address_cut.md)
 
 将**无提取弱岩浆规则下的标准 ω-Y 词**与严格低于 `M = (0)(1^(2,2)(3))` 的普通标准 BTBMS 表双向换算。对应的目标是两项在各自完整标准序中具有相同的秩。两边同号的基本列支点可以不同。
 
@@ -69,6 +69,8 @@ python3 convert.py chain "128/1*128" --compact --at=-1
 
 ## 等秩证明与复核
 
+本次修订将式 (2.3)、(2.4) 统一为[有限截断](full/address_cut.md)。在 PDF 第 6–7 页可查定义和 `1,2,4,8` 的例子。离线阅读版保存为 HTML 后可在左栏搜索“可用地址的有限截断”。2026 年 12 月 30 日的 Release 保留当时的版本。
+
 [主稿](PROOF.md) §§2–11 给出全域算法及其纸面证明。§11.5 同时构造两端严格初段的配对。§11.6 由互逆、严格保序得到任意一项以前的前段同构，推出逐项等秩。§§12–18 给出高位例子、取支、压缩和有限检验。
 
 **当前为研究稿，仍待独立审定，未对转换器作 Lean 形式化。** 复核建议从 [§6.4 式 (6.8) 的复制目标](experimental/physical_cut_history.md)、[§9 的末款恢复](experimental/graded_pending_timing.md)、[§10 的首次失败](experimental/graded_first_failure.md)和 [§11 的同步归纳](experimental/INITIAL_SEGMENTS.md)开始。可参照[证明依赖及已修正的反例](STATUS.md)与[分篇索引](GENERAL.md)。目录中也保存了先前的部分算法和不成立的猜想。
@@ -77,10 +79,13 @@ python3 convert.py chain "128/1*128" --compact --at=-1
 
 ~~~bash
 python3 -B -m unittest discover
+python3 -B -m experimental.address_cut_checks
 python3 -B -m experimental.record_short y "1,5,24"
 ~~~
 
-[随包检验记录](evidence/snapshot/README.md)包括 214 项单元测试、BT 紧凑原子数至多 12 的 4,873,105 项，以及 Y 长度至多 6 且数字至多 27 的 10,129,422 项。[四位以内的独立验证](experimental/record_edges.md)用 3,533,093 个代表和补充的相邻词比较检验不限数位的保序外推。有限检验本身不能推出全域等秩。
+[地址截断复核](full/address_cut.md)对 37,449 个候选词枚举有限段，逐项检查了 224,888 次返回预报。转换器和复算共用整数读列。当前版本另有 6 项截断回归测试。
+
+[原始快照的检验记录](evidence/snapshot/README.md)包括 214 项单元测试、BT 紧凑原子数至多 12 的 4,873,105 项，以及 Y 长度至多 6 且数字至多 27 的 10,129,422 项。[四位以内的独立验证](experimental/record_edges.md)用 3,533,093 个代表和补充的相邻词比较检验不限数位的保序外推。有限检验本身不能推出全域等秩。
 
 [发布页](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/tag/snapshot-2026-12-30)提供完整快照及校验值。快照内的 `README.md` 在仓库中名为 `USAGE.md`。两处的清单各自对应所在目录。
 

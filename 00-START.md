@@ -2,14 +2,16 @@
 
 2026 年 12 月 31 日新增 [C++ 转换器](cpp/README.md)与[可部署的网页和单文件离线版](web/DEPLOY.md)。可在[网页发布页](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/tag/web-mountain-2026-12-31.1)直接下载。
 
-以下是 2026 年 12 月 30 日（悉尼）整理的 Python 研究快照。先解压整个目录。读论文不需要 Python，运行换算器只需 Python 3.10 或更新版本的标准库。
+主稿 §2 已修订[可用地址的有限截断](full/address_cut.md)。本目录的 PDF 和离线阅读版含修订稿。
+
+下列 Python 用法沿用 2026 年 12 月 30 日（悉尼）的研究快照。先解压整个目录。读论文不需要 Python，运行换算器只需 Python 3.10 或更新版本的标准库。
 
 ## 从哪里开始
 
 | 想做什么 | 打开哪个文件 |
 |---|---|
 | 查结论、适用域和仍需复核的位置 | [STATUS.md](STATUS.md) |
-| 连贯读主证明 | [75 页 PDF](BTBMS-omegaY.zh-CN.pdf) 或 [Markdown 原稿](PROOF.md) |
+| 连贯读主证明 | [76 页 PDF](BTBMS-omegaY.zh-CN.pdf) 或 [Markdown 原稿](PROOF.md) |
 | 边读边查分篇、公式和程序 | [离线阅读版](BTBMS-omegaY-reader.html)，直接用浏览器打开 |
 | 运行双向转换 | [单文件程序](BTBMS-omegaY.pyz)，命令见下文 |
 | 看算法细节及其它命令 | [运行说明](USAGE.md) 和 [分篇索引](GENERAL.md) |

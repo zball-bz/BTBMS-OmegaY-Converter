@@ -1,5 +1,7 @@
 # 第一枚实共享是否已经露出，末低行向谁借价
 
+记 \(\operatorname{cut}_i(a,b)\) 为将第 \(i\) 表内的 \(a\) 按上界 \(b\) 作[有限截断](../full/address_cut.md)。
+
 接[真行](graded_letters_rows.md)、[私段与作用域](graded_events.md)、[同父读回](graded_allocate.md)。这一篇只用已经确定为真实许可的一侧的行，证明把这种行写成收费以后，恢复时为何省略或补出指定的真正底点。仍以更短的同名次低片保持原序、[次行表](frame.md)的重号及低树计算、[高叶计价](../full/template_charge.md)的保序互逆为归纳条件。不把一个未通过同胞、保护与完整返回的任意公用表当作真实 Y 表。
 
 ## 1. 在同一末高上返回，不会用更大的一笔吃掉先传来的价
@@ -70,7 +72,7 @@
 设仍被保留的 \(v\) 的最后事件为一条零次 \(l\)，取得非空费用 \(a=L_{t-1}J,\ 0<J\le K_q\)，\(q\) 为 \(l\) 的末号。自身直接的本名在前一稿已有归档，不属这里。由[发行者](graded_letters_rows.md) §3，若有相同的低位而满到 \(H=H_t(l)\) 的直接发出，且不再有别的实行，它的最小原数字为
 \[
               M=1+\sum_{b<q}\operatorname{mass}_b
-                 (\min(A_q(b),\lfloor H\rfloor_b))
+                 (\operatorname{cut}_b(A_q(b),H))
                               +\operatorname{mass}_q(H).            \tag{4}
 \]
 \(q\) 和它以前的实号必须按旧表，不能在另一个位置把 \(A_q\) 整表当作共同首段。有后续行或达到更高次者数字严格大于 \(M\)。

@@ -1,5 +1,7 @@
 # 一列中任意多枚一次高标的直接读写
 
+记 \(\operatorname{cut}_i(a,b)\) 为将第 \(i\) 表内的 \(a\) 按上界 \(b\) 作[有限截断](../full/address_cut.md)。
+
 这里采用弱岩浆、无提取的 \(\omega\)-Y。两端是
 \[
                 Y_*=(1,4),\qquad B_*=(0)(1^{(2,2)(2)}).
@@ -77,13 +79,13 @@ assert predict(y) == b and invert(b) == y
 
 有一处容易漏掉。向 \(q\) 实际取 \(h\) 时，它在每一个更早父 \(j<q\) 上的要求是
 \[
-                    \min(A_q(j),\,\lfloor h\rfloor_{L_j}).
+                    \operatorname{cut}_j(A_q(j),h).
 \]
 在多枚实高下，不能只检查倒数第二个自由号。程序在写表时依次维护真实 Profile，并逐父下取。若首列的结余要求一个没有其它正文的高接点，这个接点本身也用这一式下取到 \(h\)。不能把一个更高的 \(A_q\) 整列复制过来。
 
 对主发出本身、裸饱和的最小附体、转移给紧后主点的借价，沿用前一段的写入法。借价的临界数字要用同一次下取计算：
 \[
-  1+\sum_{j<q}\mathrm{mass}_j\!\left(\min(A_q(j),\lfloor\mu_x\rfloor_{L_j})\right)+\mathrm{mass}_q(\mu_x).
+  1+\sum_{j<q}\mathrm{mass}_j\!\left(\operatorname{cut}_j(A_q(j),\mu_x)\right)+\mathrm{mass}_q(\mu_x).
 \]
 当 \(q\) 自己还带更高行时，直接取 \(y_q+\mathrm{mass}_q(\mu_x)\) 可能太大。例如 \((1,3,9,25,36,24,26)\) 的相对头为 \((4,9,23,62,137,61,125)\)。23 身上的第一高行被借用时，真正门槛是 61，原来的后行须先截去。内层储存的亲属号和已给出的主价通过前段重号传递。
 
