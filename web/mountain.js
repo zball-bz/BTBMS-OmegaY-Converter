@@ -184,11 +184,18 @@ function createMountainView({ $, el, svg, icon, t }) {
       svg("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: isBase ? 6 : 4, class: "pad" }),
       svg("text", { class: "ridgeValue", y: size * 0.34, "font-size": size }, label),
     );
+    // Scrolling a focused cell into view can dispatch pointerenter on
+    // another cell under a stationary mouse. Keyboard focus and a pinned
+    // selection take priority over that incidental hover.
+    const mayPreview = (e) =>
+      e.pointerType === "mouse" &&
+      pinned === null &&
+      !(surface.contains(document.activeElement) && document.activeElement.matches(":focus-visible"));
     group.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") highlight(key);
+      if (mayPreview(e)) highlight(key);
     });
     group.addEventListener("pointerleave", (e) => {
-      if (e.pointerType === "mouse") highlight(pinned);
+      if (mayPreview(e)) highlight(null);
     });
     group.addEventListener("click", () => select(key));
     group.addEventListener("focus", () => {
@@ -223,8 +230,14 @@ function createMountainView({ $, el, svg, icon, t }) {
         next = centers.get(id(p, c.row));
       }
       if (next) {
+        if (pinned !== null) pinned = id(next.col, next.row);
         next.node.focus({ preventScroll: true });
-        next.node.scrollIntoView({ block: "nearest", inline: "center" });
+        // Only pan if the destination would be outside the visible plot
+        // or behind the sticky ordinal labels.
+        next.node.scrollIntoView({ block: "nearest", inline: "nearest" });
+        const edge = axis.getBoundingClientRect().right;
+        const left = next.node.getBoundingClientRect().left;
+        if (left < edge) view.scrollLeft -= edge - left + 2;
       }
     });
     cell.node = group;

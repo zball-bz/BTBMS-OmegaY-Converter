@@ -116,7 +116,17 @@ async function test(offline, width, height) {
   assert.equal(await $("#mountain .ridgeCell.below").getAttribute("data-cell"), "11-4");
   assert.equal(await $("#mountain .emphasis path").count(), 2);
   await cell.press("ArrowUp");
+  // Force a pointerenter at another position after focus moved. It must
+  // not replace the selected difference, even with horizontal scrolling.
+  await $("[data-cell='13-5']").dispatchEvent("pointerenter", { pointerType: "mouse" });
   assert.equal(await $("#cellDetail .ridgeMath").textContent(), "8 − 3 = 5");
+  assert.equal(await $(".ridgeCell.selected").getAttribute("data-cell"), "11-6");
+  assert.equal(await $(".ridgeCell.selected").getAttribute("aria-pressed"), "true");
+  await page.keyboard.press("Escape");
+  assert.equal(await $(".ridgeCell.selected").count(), 0);
+  await cell.click();
+  await $("[data-cell='13-5']").dispatchEvent("pointerenter", { pointerType: "mouse" });
+  assert.equal(await $("#cellDetail .ridgeMath").textContent(), "13 − 5 = 8");
   await $("#rowBase").click();
   assert.equal(await $("#mountain .ridgeAxis").first().textContent(), "1");
   assert.equal(await $("#mountain .ridgeAxis").nth(5).textContent(), "ω");

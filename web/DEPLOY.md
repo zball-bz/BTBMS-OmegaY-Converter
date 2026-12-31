@@ -10,7 +10,7 @@
 
 ## 拿到静态包后
 
-[下载静态站 ZIP](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31/BTBMS-OmegaY-web.zip) · [下载单文件离线版](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31/BTBMS-OmegaY-offline.html) · [SHA-256 校验值](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31/SHA256SUMS.txt)
+[下载静态站 ZIP](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31.1/BTBMS-OmegaY-web.zip) · [下载单文件离线版](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31.1/BTBMS-OmegaY-offline.html) · [SHA-256 校验值](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31.1/SHA256SUMS.txt)
 
 在 `zball-io` 仓库根目录执行。将第一行的路径改成下载文件的位置。第一次安装前确认 `public/tools/btbms/` 没有别的页面。
 

@@ -2,7 +2,7 @@
 
 **[在线转换与 ω-Y 山脉](https://zball.io/tools/btbms/)** · [五列山脉示例](https://zball.io/tools/btbms/#y=1,4,18,48,32) · [六列山脉示例](https://zball.io/tools/btbms/#y=1,5,26,134,115,284)
 
-**[下载离线转换器 HTML](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31/BTBMS-OmegaY-offline.html)** · [静态网站 ZIP](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31/BTBMS-OmegaY-web.zip) · [独立 C++ 源码包](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31/BTBMS-OmegaY-cpp.zip) · [网页部署指南](web/DEPLOY.md)
+**[下载离线转换器 HTML](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31.1/BTBMS-OmegaY-offline.html)** · [静态网站 ZIP](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31.1/BTBMS-OmegaY-web.zip) · [独立 C++ 源码包](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31.1/BTBMS-OmegaY-cpp.zip) · [网页部署指南](web/DEPLOY.md)
 
 下载 HTML 后用浏览器打开即可换算，无需安装。在线托管请解压静态网站 ZIP，保留入口和同级资源目录。
 
