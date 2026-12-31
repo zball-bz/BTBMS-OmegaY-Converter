@@ -89,17 +89,67 @@ async function test(offline, width, height) {
   await success();
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await $("#output").getAttribute("aria-label"), expected);
-  assert.equal(await $(".node").count(), 15);
-  assert.equal(await $(".edge").count(), 18);
-  assert.equal(await $(".edge.other").count(), 4);
+  assert.equal(await $("#mount").getAttribute("aria-pressed"), "true");
+  assert.equal(await $("#mountain .ridgeCell").count(), 69);
+  assert.equal(await $("#mountain .branches .rightLeg").count(), 54);
+  assert.equal(await $("#mountain .branches .leftLeg").count(), 54);
+  assert.deepEqual(await $("#mountain .ridgeAxis").allTextContents(), [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "ω",
+    "ω+1",
+    "ω+2",
+    "ω·2",
+    "ω²",
+  ]);
+  assert.equal(await $("#mountain .ridgeBand[data-degree='2'] line").count(), 2);
   assert.equal(await $("#output sup").count(), 3);
   await fits();
   if (mode) await page.screenshot({ path: resolve(mode, "preview-" + width + ".png"), fullPage: true });
+  const cell = $("[data-cell='11-5']");
+  await cell.click();
+  assert.equal(await $("#cellDetail .ridgeMath").textContent(), "13 − 5 = 8");
+  assert.equal(await $("#mountain .ridgeCell.parent").getAttribute("data-cell"), "10-3");
+  assert.equal(await $("#mountain .ridgeCell.below").getAttribute("data-cell"), "11-4");
+  assert.equal(await $("#mountain .emphasis path").count(), 2);
+  await cell.press("ArrowUp");
+  assert.equal(await $("#cellDetail .ridgeMath").textContent(), "8 − 3 = 5");
+  await $("#rowBase").click();
+  assert.equal(await $("#mountain .ridgeAxis").first().textContent(), "1");
+  assert.equal(await $("#mountain .ridgeAxis").nth(5).textContent(), "ω");
+  await $("#rowBase").click();
+  await $("#zoomIn").click();
+  assert.equal(await $("#zoomReset").textContent(), "125%");
+  await $("#zoomReset").click();
+  await $("#enlarge").click();
+  assert(await $("#largeDiagram").isVisible());
+  await $("#closeDiagram").click();
+  await $("#largeDiagram").waitFor({ state: "hidden" });
+  await $("#diagram:visible").waitFor();
+  const downloadPromise = page.waitForEvent("download");
+  await $("#download").click();
+  const saved = await downloadPromise;
+  assert.equal(saved.suggestedFilename(), "omega-y-mountain.svg");
+  const exported = await readFile(await saved.path(), "utf8");
+  assert.match(exported, /ω²/);
+  assert(!exported.includes("<script"));
+  const parsed = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, "image/svg+xml");
+    return [doc.querySelectorAll("parsererror").length, doc.querySelectorAll(".ridgeCell").length];
+  }, exported);
+  assert.deepEqual(parsed, [0, 69]);
+  await $("#plot").click();
+  assert.equal(await $(".node").count(), 15);
+  assert.equal(await $(".edge").count(), 18);
+  assert.equal(await $(".edge.other").count(), 4);
   await $(".node").nth(5).click();
   assert.match(await $("#selection").innerText(), /\(3,1\)/);
   await $("#list").click();
   assert.equal(await $("tbody tr").count(), 19);
-  await $("#plot").click();
+  await $("#mount").click();
   await $("#plain").click();
   assert.equal(await $("#output").textContent(), expected);
   if (!offline) {
@@ -124,6 +174,12 @@ async function test(offline, width, height) {
   await $("#entry").fill("1，2，4，5，8");
   await error();
   assert.match(await $("#error").innerText(), /5/);
+  assert(await $("#mountainView").isVisible());
+  assert.match(await $("#ridgeMessage").innerText(), /原词/);
+  await run("1,4,8,18,48,32");
+  await error();
+  assert.equal(await $("#mountain .ridgeAxis").last().textContent(), "ω⁴");
+  assert.equal(await $("#mountain .ridgeCell.bottom").count(), 6);
   assert(await $("#copy").isDisabled());
   await $("#entry").fill("1, 3");
   await $("#entry").fill("1, 4");
@@ -151,16 +207,30 @@ async function test(offline, width, height) {
   await success();
   assert.equal((await $("#output").getAttribute("aria-label")).split(",").length, 4097);
   assert.equal(await $(".node").count(), 0);
+  assert(await $("#mountainView").isVisible());
+  assert.match(await $("#ridgeMessage").innerText(), /4097/);
+  assert.equal(await $("#mountain .bottom").count(), 256);
   await run("∅");
   await success();
   assert.equal(await $("#output").textContent(), "∅");
   assert(await $("#diagram").isHidden());
   await $("#live").check({ force: true });
-  for (let j = 0; j < 6; ++j) {
+  for (let j = 0; j < 8; ++j) {
     await $("#examples button").nth(j).click();
     await success();
     await fits();
+    if (j === 5) {
+      assert.equal(await $("#mountain .ridgeAxis").last().textContent(), "ω²+1");
+      assert.equal(await $("#mountain .ridgeCell").count(), 27);
+    }
+    if (j === 6) {
+      assert.equal(await $("#mountain .ridgeAxis").last().textContent(), "ω³");
+      assert.equal(await $("#mountain .ridgeCell").count(), 43);
+    }
   }
+  assert(await $("#ridgeMessage").isVisible());
+  assert.equal(await $("#mountain .bottom").count(), 15);
+  assert(await $("#mountScroll").evaluate((v) => v.scrollTop + v.clientHeight >= v.scrollHeight - 2));
   const million = await $("#entry").inputValue();
   await $("#swap").click();
   await success();
@@ -184,6 +254,19 @@ async function test(offline, width, height) {
   assert(await $("#copy").isDisabled());
   await $("#run").click();
   await success();
+  await page.evaluate(() => {
+    location.hash = "y=1,4,18,48,32";
+  });
+  await page.waitForFunction(() => document.querySelector("#entry").value === "1,4,18,48,32");
+  await success();
+  assert.equal(await $("#mountain .ridgeCell").count(), 27);
+  assert.equal(await $("#mountain .ridgeAxis").last().textContent(), "ω²+1");
+  await page.evaluate(() => {
+    location.hash = "bt=M[0]";
+  });
+  await page.waitForFunction(() => document.querySelector("#entry").value === "M[0]");
+  await success();
+  assert.equal(await $("#mountain .ridgeCell.bottom").count(), 9);
   if (offline) assert.equal(requests.length, 0);
   else assert(requests.some((x) => x.endsWith(".wasm")));
   assert.deepEqual(bad, []);

@@ -40,6 +40,10 @@ int main(int argc, char** argv) {
         while (std::getline(std::cin, row)) {
             auto i = row.find('\t');
             auto op = row.substr(0, i);
+            if (i != std::string::npos && op == "mountain") {
+                std::cout << btbms::mountain_json(row.substr(i + 1)) << std::endl;
+                continue;
+            }
             if (i == std::string::npos || (op != "y" && op != "bt")) {
                 std::cout << "{\"ok\":false,\"error\":\"DIRECTION\"}" << std::endl;
                 continue;
@@ -54,7 +58,8 @@ int main(int argc, char** argv) {
         std::cout
             << "BTBMS <-> weak omega-Y  |  rank proof: draft\n"
                "Usage: btbms (general|general-bt|pair-y|pair-bt) INPUT [--compact] [--json]\n"
-               "       btbms --batch   # y<TAB>word or bt<TAB>table, one pair of fields per line\n"
+               "       btbms mountain WORD    # native omega-Y diagram (JSON)\n"
+               "       btbms --batch   # y, bt or mountain, then a tab and an input per line\n"
                "Examples:\n  btbms general '1,4,17,18,2,6,23,38,43'\n"
                "  btbms general-bt '(0)(1^(2,2)(2,2))'\n  btbms general-bt 'M[2][1][1]' --compact\n";
     };
@@ -67,6 +72,15 @@ int main(int argc, char** argv) {
         return 2;
     }
     std::string op = argv[1];
+    if (op == "mountain") {
+        if (argc > 4 || (argc == 4 && std::string_view(argv[3]) != "--json")) {
+            help();
+            return 2;
+        }
+        auto data = btbms::mountain_json(argv[2]);
+        std::cout << data << '\n';
+        return data.starts_with("{\"ok\":true") ? 0 : 1;
+    }
     bool compact = op == "pair-bt" || op == "pair-y", asJson = false;
     Direction dir;
     if (op == "general" || op == "pair-y" || op == "y")

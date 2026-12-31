@@ -1317,3 +1317,336 @@ dialog::backdrop {
     display: none;
   }
 }
+
+/* Mountain positions and legs are emitted by the C++ engine. */
+:root {
+  --ridge-rule: #9cbce4;
+  --ridge-grid: #e4eaf4;
+  --ridge-left: #4c63b5;
+  --ridge-right: #8191ad;
+  --ridge-lbg: #e0ebff;
+  --ridge-rbg: #ccf6ed;
+  --ridge-focus: #2342c8;
+  --ridge-vert: #067866;
+}
+:root[data-theme="dark"] {
+  --ridge-rule: #4a669b;
+  --ridge-grid: #303b58;
+  --ridge-left: #99abff;
+  --ridge-right: #8493af;
+  --ridge-lbg: #2b407d;
+  --ridge-rbg: #154940;
+  --ridge-focus: #c5d3ff;
+  --ridge-vert: #8de5d0;
+}
+#views {
+  margin-left: auto;
+}
+.legend:not([hidden]) + #views {
+  margin-left: 12px;
+}
+#views button {
+  padding: 4px 10px;
+  gap: 6px;
+}
+#views button[aria-pressed="true"] {
+  color: var(--accent);
+}
+#views button i {
+  font-size: 16px;
+}
+#mountainView {
+  min-width: 0;
+}
+.ridge-bar,
+.ridge-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ridge-bar {
+  color: var(--muted);
+  justify-content: space-between;
+  padding: 7px calc(var(--gap) - 6px) 7px var(--gap);
+  border-block: 1px solid var(--subtle);
+  font-size: 13px;
+}
+.ridge-tools .icon-button {
+  height: 28px;
+  width: 29px;
+}
+.ridge-tools .icon-button i {
+  font-size: 16px;
+}
+.ridge-tools button:disabled {
+  opacity: 0.33;
+}
+.ridge-divider {
+  display: inline-block;
+  height: 14px;
+  width: 1px;
+  background: var(--line);
+  margin-inline: 6px;
+}
+#zoomReset {
+  font: 12px var(--mono);
+  min-width: 44px;
+  padding: 4px;
+}
+#rowBase {
+  font-size: 12px;
+  padding: 4px 7px;
+}
+#rowBase:hover,
+#zoomReset:hover {
+  background: var(--wash);
+}
+#mountScroll {
+  max-height: min(72vh, 690px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tone) transparent;
+}
+#mountScroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+#mountain {
+  width: max-content;
+  min-width: 100%;
+}
+#mountain svg {
+  margin-inline: auto;
+  display: block;
+}
+#ridgeMessage {
+  padding: 8px var(--gap);
+  color: var(--muted);
+  background: var(--wash);
+  font-size: 13px;
+}
+#cellDetail {
+  min-height: 51px;
+  line-height: 1.65;
+}
+#cellDetail .ridgeMath {
+  color: var(--ink);
+  font: 14px var(--mono);
+  margin-inline: 4px 8px;
+}
+#cellDetail .ridgeMath code {
+  font: inherit;
+}
+#cellDetail strong {
+  font-weight: 600;
+}
+#cellDetail .ridgeFrom,
+#cellDetail .obliqueVal {
+  color: var(--ridge-focus);
+}
+#cellDetail .ridgeBelow,
+#cellDetail .verticalVal {
+  color: var(--ridge-vert);
+}
+#cellDetail .ridgeBelow,
+#cellDetail .ridgeFrom {
+  margin-left: 6px;
+}
+#closeDiagram {
+  display: none;
+}
+#largeDiagram {
+  width: calc(100vw - 36px);
+  max-width: none;
+  max-height: calc(100dvh - 36px);
+  border: 0;
+}
+#largeDiagram .diagram {
+  border: none;
+  box-shadow: none;
+}
+#largeDiagram #closeDiagram {
+  display: inline-flex;
+}
+#largeDiagram #enlarge {
+  display: none;
+}
+#largeDiagram #mountScroll {
+  max-height: calc(100dvh - 242px);
+}
+#largeDiagram .ridge-tools .ridge-divider:last-of-type {
+  margin-right: 8px;
+}
+html.expanded {
+  overflow: hidden;
+}
+@media (max-width: 1000px) {
+  #examples {
+    gap: 6px;
+  }
+  #examples button {
+    padding: 5px 9px;
+  }
+  .examples {
+    gap: 9px;
+  }
+}
+@media (max-width: 910px) {
+  .local {
+    display: none;
+  }
+  .graph-head {
+    flex-wrap: wrap;
+  }
+  .legend:not([hidden]) {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+  .legend:not([hidden]) + #views {
+    margin-left: auto;
+  }
+  .ridge-bar {
+    padding-block: 5px;
+  }
+}
+@media (max-width: 780px) {
+  .examples {
+    width: 100%;
+  }
+  .examples > .eyebrow {
+    display: none;
+  }
+  #examples {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    overflow: visible;
+  }
+  #examples button {
+    padding: 5px 3px;
+  }
+}
+@media (max-width: 620px) {
+  .graph-head {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+  .ridge-bar {
+    gap: 4px;
+    flex-wrap: wrap;
+    padding-inline: 12px;
+  }
+  #mountainMeta {
+    font-size: 12px;
+  }
+  #ridgeMessage {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  #rowBase {
+    padding: 4px;
+  }
+  .ridge-divider {
+    margin-inline: 2px;
+  }
+  .ridge-tools {
+    margin-left: auto;
+    gap: 0;
+  }
+  .ridge-tools .icon-button {
+    width: 28px;
+    height: 32px;
+  }
+  #zoomReset {
+    min-width: 37px;
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+  #cellDetail .ridgeMath {
+    font-size: 13px;
+  }
+  #cellDetail .ridgeFrom,
+  #cellDetail .ridgeBelow {
+    margin-left: 0;
+  }
+  #cellDetail {
+    gap: 5px 10px;
+    padding: 9px 14px;
+  }
+  #largeDiagram {
+    width: calc(100vw - 10px);
+    max-height: calc(100dvh - 12px);
+  }
+  #largeDiagram .graph-head {
+    padding-inline: 10px;
+  }
+  #largeDiagram #mountScroll {
+    max-height: calc(100dvh - 232px);
+  }
+  #views button {
+    padding: 5px 10px;
+  }
+  #views i[data-icon] {
+    display: none;
+  }
+  #views button span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .graph-head {
+    padding-inline: 14px;
+  }
+  #views button {
+    padding: 5px 8px;
+  }
+  :lang(en) #views button span {
+    display: none;
+  }
+  :lang(en) #views i[data-icon] {
+    display: inline-flex;
+  }
+  #views button {
+    min-width: 35px;
+  }
+  #mountainMeta {
+    font-size: 11px;
+  }
+  #examples button {
+    font-size: 11.7px;
+  }
+  #largeDiagram #views button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 370px) {
+  #views i[data-icon] {
+    display: inline-flex;
+  }
+  #views button span {
+    display: none;
+  }
+  .ridge-tools .icon-button {
+    width: 24px;
+  }
+  .ridge-divider {
+    margin-inline: 1px;
+  }
+  .ridge-bar {
+    padding-inline: 9px;
+  }
+  #mountainMeta {
+    font-size: 10px;
+  }
+  #rowBase {
+    font-size: 11px;
+  }
+  #examples button {
+    font-size: 11px;
+  }
+  #largeDiagram #closeDiagram {
+    width: 25px;
+  }
+}

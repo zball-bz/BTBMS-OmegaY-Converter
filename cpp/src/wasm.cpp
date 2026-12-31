@@ -8,3 +8,9 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char* convert_ordinal(int from_bt, const c
     result = btbms::json(from_bt ? btbms::Direction::from_bt : btbms::Direction::from_y, input);
     return result.c_str();
 }
+
+extern "C" EMSCRIPTEN_KEEPALIVE const char* build_mountain(const char* input) {
+    static std::string result;
+    result = btbms::mountain_json(input);
+    return result.c_str();
+}

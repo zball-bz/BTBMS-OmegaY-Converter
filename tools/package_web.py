@@ -36,7 +36,8 @@ def single_html(files, html, standalone):
     css = "/*\n" + license_text.replace("*/", "* /") + "\n*/\n" + css
     s = replace_once(html, "./mark.svg", "data:image/svg+xml;base64," + b64(files["mark.svg"]))
     s = replace_once(s, '<link rel="stylesheet" href="./style.css">', "<style>" + css + "</style>")
-    js = files["app.js"].decode()
+    s = replace_once(s, '<script src="./mountain.js" defer></script>', "")
+    js = files["mountain.js"].decode() + "\n" + files["app.js"].decode()
     if "</script" in (worker + js).lower():
         raise ValueError("Unexpected closing script tag in sources")
     return replace_once(
@@ -68,6 +69,7 @@ def build(engine, dist):
         name: (SRC / name).read_bytes()
         for name in (
             "app.js",
+            "mountain.js",
             "worker.mjs",
             "style.css",
             "mark.svg",
@@ -83,7 +85,7 @@ def build(engine, dist):
     html = (SRC / "index.html").read_text(encoding="utf-8")
     assets = "assets/" + version
     hosted = html
-    for filename in ("style.css", "app.js", "mark.svg"):
+    for filename in ("style.css", "app.js", "mountain.js", "mark.svg"):
         hosted = replace_once(hosted, "./" + filename, "./" + assets + "/" + filename)
     single = single_html(files, html, (engine / "engine_offline.js").read_text(encoding="utf-8"))
     dist.mkdir(parents=True, exist_ok=True)

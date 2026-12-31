@@ -1,6 +1,8 @@
 # BTBMS ↔ 弱 ω-Y
 
-**[下载离线转换器 HTML](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-2026-12-31/BTBMS-OmegaY-offline.html)** · [静态网站 ZIP](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-2026-12-31/BTBMS-OmegaY-web.zip) · [独立 C++ 源码包](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-2026-12-31/BTBMS-OmegaY-cpp.zip) · [网页部署指南](web/DEPLOY.md)
+**[在线转换与 ω-Y 山脉](https://zball.io/tools/btbms/)** · [五列山脉示例](https://zball.io/tools/btbms/#y=1,4,18,48,32) · [六列山脉示例](https://zball.io/tools/btbms/#y=1,5,26,134,115,284)
+
+**[下载离线转换器 HTML](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31/BTBMS-OmegaY-offline.html)** · [静态网站 ZIP](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31/BTBMS-OmegaY-web.zip) · [独立 C++ 源码包](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-mountain-2026-12-31/BTBMS-OmegaY-cpp.zip) · [网页部署指南](web/DEPLOY.md)
 
 下载 HTML 后用浏览器打开即可换算，无需安装。在线托管请解压静态网站 ZIP，保留入口和同级资源目录。
 
@@ -14,7 +16,9 @@ Bidirectional conversion between standard weak ω-Y words (weak magma, no extrac
 
 用 C++20 重写了通用双向换算和次数压缩。网页将同一计算库通过 Emscripten 编译为 WebAssembly，在独立 Worker 中运行，输入留在浏览器本地。可以交换方向、选择排版或文本、检查 ω-Y 的祖先地址，也能直接输入 `M[2][1][1]` 等取支路径。
 
-![浏览器中的 BTBMS 与弱 ω-Y 转换器](web/preview.png)
+山脉是默认视图。选择一个数可以同时看到它的两条腿和差分等式，支持缩放、切换有限行标起点及导出 SVG。非标准原词可以单独画图，换算仍须通过原生标准检查。见[山脉画法和数据格式](cpp/MOUNTAIN.md)。
+
+![浏览器中的 BTBMS 与弱 ω-Y 转换器和山脉图](web/preview.png)
 
 - [原生程序、C++ 接口及复算](cpp/README.md)
 - [网页版构建、离线运行和 zball.io 子目录部署](web/DEPLOY.md)

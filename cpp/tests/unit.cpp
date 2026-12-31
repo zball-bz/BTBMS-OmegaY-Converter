@@ -58,6 +58,38 @@ int main() {
                   high.atoms == "112",
               "Chain endpoint");
         check(convert(D::from_y, high.y).compact_bt == high.compact_bt, "Chain verification");
+        const auto example = btbms::mountain("1,4,18,48,32");
+        using R = btbms::MountainRow;
+        check(example.rows == std::vector<R>{{},
+                                             {{0, 1}},
+                                             {{0, 2}},
+                                             {{0, 3}},
+                                             {{1, 1}},
+                                             {{1, 1}, {0, 1}},
+                                             {{1, 2}},
+                                             {{2, 1}},
+                                             {{2, 1}, {0, 1}}},
+              "Mountain ordinal row order");
+        check(!example.more_rows && example.columns.size() == 5 && example.columns[4].size() == 8,
+              "Full mountain");
+        auto& jump = example.columns[3][4];
+        check(jump.value == "2" && jump.row == 4 && jump.left_column == 1 && jump.left_row == 1 &&
+                  example.columns[3][3].value == "5",
+              "5 - 3 at omega");
+        auto& last = example.columns[4].back();
+        check(last.value == "1" && last.row == 8 && last.left_column == 1 && last.left_row == 7,
+              "Parent below omega^2 + 1");
+        auto raw = btbms::mountain("1,4,8,18,48,32");
+        check(raw.columns.size() == 6 && raw.rows.back() == R{{4, 1}},
+              "A raw mountain need not be a standard word");
+        auto longRows = btbms::mountain("1,1000003,1000004");
+        check(longRows.more_rows && longRows.rows.size() == 320 &&
+                  longRows.columns[1][1].value == "1000002",
+              "Large row prefix");
+        auto big = btbms::mountain("1,123456789123456789123456789");
+        check(big.columns[1][1].value == "123456789123456789123456788", "Exact mountain arithmetic");
+        check(btbms::mountain("∅").columns.empty() && btbms::mountain("1").rows == std::vector<R>{{}},
+              "Trivial mountain");
         invalid(D::from_y, "2,1", "Y_FIRST");
         invalid(D::from_y, "1,,2", "Y_NUMBER");
         invalid(D::from_y, "1,0", "Y_POSITIVE");

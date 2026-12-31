@@ -12,7 +12,7 @@ find_path(BOOST_INCLUDE_DIR boost/multiprecision/cpp_int.hpp
           PATH_SUFFIXES include
           NO_CMAKE_FIND_ROOT_PATH REQUIRED)
 add_library(ordinal STATIC
-  cpp/src/native.cpp cpp/src/tiers.cpp cpp/src/bands.cpp cpp/src/chain.cpp
+  cpp/src/native.cpp cpp/src/mountain.cpp cpp/src/tiers.cpp cpp/src/bands.cpp cpp/src/chain.cpp
   cpp/src/arithmetic.cpp cpp/src/letters.cpp cpp/src/zones.cpp
   cpp/src/physical.cpp cpp/src/bt_packets.cpp cpp/src/read_y.cpp
   cpp/src/write_y.cpp cpp/src/convert.cpp cpp/src/api.cpp)

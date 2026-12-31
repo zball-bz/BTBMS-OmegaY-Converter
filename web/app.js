@@ -30,6 +30,12 @@
     external: "M6 18 18 6M7 6h11v11",
     loader: "M21 12a9 9 0 1 1-9-9",
     stop: "M6 6h12v12H6z",
+    mount: "M2 19L9 5l5 10 3-6 5 10zM6.4 10l2.6 2 2.6-2",
+    plus: "M5 12h14M12 5v14",
+    minus: "M5 12h14",
+    download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+    expand: "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5",
+    shrink: "M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5",
   };
   function el(name, text, cls) {
     const node = document.createElement(name);
@@ -131,6 +137,35 @@
     placeholderY: ["用逗号或空格分隔正整数，例如 1, 2, 4", "Enter positive integers, e.g. 1, 2, 4"],
     placeholderB: ["输入一基父号，例如 (0)(1^(2,2))", "Use one-based indices, e.g. (0)(1^(2,2))"],
     structure: ["ω-Y 祖先记录", "ω-Y ancestor records"],
+    mountain: ["ω-Y 山脉", "ω-Y mountain"],
+    mountLabel: ["山脉", "Mountain"],
+    arcLabel: ["弧线", "Arcs"],
+    tableLabel: ["表格", "Table"],
+    bottomRow: ["底行", "Base"],
+    rowBase: ["切换有限行标从 0 或 1 开始", "Number finite rows from 0 or 1"],
+    zoomIn: ["放大", "Zoom in"],
+    zoomOut: ["缩小", "Zoom out"],
+    zoomReset: ["恢复默认比例", "Reset zoom"],
+    download: ["导出山脉 SVG", "Export mountain SVG"],
+    enlarge: ["放大查看", "Expand view"],
+    shrink: ["收起", "Collapse"],
+    selectCell: ["选择山脉中的数，查看左右腿和差分", "Select a value to inspect its legs and difference"],
+    scrollMountain: [
+      "滑动查看山脉，选择数值查看差分",
+      "Scroll to explore. Select a value to inspect its difference.",
+    ],
+    firstCols: ["显示前 {n} 列，共 {all} 列", "Showing the first {n} of {all} columns"],
+    firstRows: ["只显示底部 {n} 行，上部省略", "Only the lowest {n} rows are shown"],
+    inputOnly: ["仅绘制原词，未得到 BT 对应项", "Showing the input word only. No BT result."],
+    rowCount: ["行", "rows"],
+    colAt: ["第 # 列", "Column #"],
+    rowAt: ["第 # 行", "Row #"],
+    columnIndex: ["列", "Col."],
+    baseDigit: ["原词数值", "Input value"],
+    leftLeg: ["左腿", "Left leg"],
+    rightLeg: ["右腿", "Right leg"],
+    peakTwo: ["ω²+1 行", "Row ω²+1"],
+    peakThree: ["ω³ 行", "Row ω³"],
     first: ["底父", "First parent"],
     additional: ["其余记录", "Other records"],
     diagram: ["弧线图", "Arc diagram"],
@@ -223,6 +258,10 @@
         "普通表必须严格小于 M = (0)(1^(2,2)(3))。父号从 1 开始。^ 后是一整份附高。连续的双宿主列可写为 (2,2){n}，实际父号包含这些占位。也可以输入 M[2][1][1] 这样的基本列路径，支号从 0 开始。",
       ],
       [
+        "ω-Y 山脉",
+        "每列从底行的原数向上取差，直到 1。左腿指向早列中的父项，右腿竖直向下。选择上端可核对右下值减左下值。横线标出序数跳跃，单线对应 ω，双线对应 ω²，超过五重时用 × 标出重数。列从 0 开始，底行可切换为 0 或 1。只有有限行随这个设置变化。超大图保留前若干列的完整低行。原词能绘图不表示它一定是标准词。",
+      ],
+      [
         "祖先记录图",
         "上方的数是 ω-Y 词的数值，下方的下标从 0 开始。每个位置从右向左扫描祖先列，保留地址严格创新高的记录。蓝色实线连接第一条记录的父位置，紫色虚线显示其余记录。选择一个数或切换到表格可查看完整地址。",
       ],
@@ -243,6 +282,10 @@
       [
         "BTBMS tables",
         "The input must be strictly below M = (0)(1^(2,2)(3)). Parent indices start at 1. Use ^ for a height and (2,2){n} for repeated double-host columns. These columns count toward the displayed indices. You can also enter paths such as M[2][1][1]. Branch indices start at 0.",
+      ],
+      [
+        "ω-Y mountain",
+        "Each column starts with the original value and ascends by subtraction until it reaches 1. The left leg reaches an earlier parent, the right leg goes straight down. Select an upper cell to check right minus left. A single line marks a jump by ω, a double line by ω². More than five lines are marked with × and the count. Columns start at 0. Changing the base from 0 to 1 shifts only finite rows. Large diagrams show a complete lower portion of the leading columns. A drawable word need not be standard.",
       ],
       [
         "Ancestor records",
@@ -274,14 +317,19 @@
     ["M[0]", true, "(0)(1^(2,2))"],
     ["M[1]", true, "(0)(1^(2,2)(2,2))"],
     ["M[2][1][1]", true, "(0)(1^(2,2){2}(2,1^(5,5)(5,1^(7,7))))"],
+    ["peakTwo", false, "1, 4, 18, 48, 32"],
+    ["peakThree", false, "1, 5, 26, 134, 115, 284"],
     ["million", true, "(0)(1^(2,2){1000000}(2,1),1^(2))(2^(3,2))"],
   ];
   let fromBT = false,
     asText = false,
-    listing = false,
+    viewMode = "mount",
+    mountainData = null,
     answer = null,
     notice = "starting",
     issue = "";
+  const mountainUI = createMountainView({ $, el, svg, icon, t });
+  let scrollToDiagram = false;
   let selected = null,
     toastTimer = 0;
   const entry = $("entry"),
@@ -471,7 +519,7 @@
     showDetails(id);
   }
   function renderGraph() {
-    if (!answer || listing || $("diagram").hidden || $("views").hidden) return;
+    if (!answer || $("graphView").hidden || $("diagram").hidden || $("views").hidden) return;
     const words = answer.y.split(",");
     const view = $("plotArea").clientWidth || 340;
     // Keep the whole ordinary example visible on a phone. Very long
@@ -607,22 +655,31 @@
   }
   function renderDiagram() {
     const card = $("diagram");
-    card.hidden = !answer || !answer.length;
-    if (card.hidden) return;
-    const omitted =
-      answer.method === "chain" || answer.length > 256 || answer.record_count !== answer.records.length;
-    $("graphView").hidden = listing && !omitted;
-    $("tableView").hidden = !listing || omitted;
-    $("views").hidden = omitted;
-    document.querySelector(".legend").hidden = omitted || listing;
-    $("plot").setAttribute("aria-pressed", !listing);
-    $("list").setAttribute("aria-pressed", listing);
-    if (omitted) {
+    card.hidden = !mountainData && !answer?.length;
+    if (card.hidden) {
+      mountainUI.show(null);
+      return;
+    }
+    const canUseRecords =
+      answer &&
+      answer.method !== "chain" &&
+      answer.length <= 256 &&
+      answer.record_count === answer.records.length;
+    const mode = !mountainData ? "plot" : !canUseRecords ? "mount" : viewMode;
+    const active = mode === "mount";
+    $("diagramTitle").textContent = t(active ? "mountain" : "structure");
+    $("mountainView").hidden = !active;
+    $("graphView").hidden = mode !== "plot";
+    $("tableView").hidden = mode !== "list";
+    $("views").hidden = !canUseRecords;
+    $("mount").hidden = !mountainData;
+    document.querySelector(".legend").hidden = mode !== "plot" || !canUseRecords;
+    for (const key of ["mount", "plot", "list"]) $(key).setAttribute("aria-pressed", mode === key);
+    if (active) mountainUI.show(mountainData, !answer);
+    else if (!canUseRecords) {
       $("graph").replaceChildren();
-      $("graph").style.minWidth = "";
-      $("selection").textContent =
-        answer.method === "chain" ? t("chain") : t("large") + " · " + answer.record_count + " " + t("record");
-    } else if (listing) renderTable();
+      $("selection").textContent = answer.method === "chain" ? t("chain") : t("large");
+    } else if (mode === "list") renderTable();
     else renderGraph();
   }
   function resizeEntry() {
@@ -677,6 +734,7 @@
   function fail(code) {
     terminate();
     answer = null;
+    mountainData = null;
     issue = code;
     notice = "error";
     render();
@@ -713,9 +771,14 @@
         clearTimeout(timer);
         pending = null;
         answer = data.result.ok ? data.result : null;
+        mountainData = data.mountain;
         issue = data.result.error || "";
         notice = answer ? "success" : "error";
         render();
+        if (scrollToDiagram && mountainData) {
+          scrollToDiagram = false;
+          $("diagram").scrollIntoView({ block: "start" });
+        }
       };
       w.onerror = (e) => {
         e.preventDefault();
@@ -732,6 +795,7 @@
     clearTimeout(delay);
     if (pending) terminate();
     answer = null;
+    mountainData = null;
     issue = "";
     selected = null;
     notice = entry.value.trim() ? "waiting" : "empty";
@@ -876,14 +940,12 @@
     setMode();
   };
   $("compact").onchange = () => render();
-  $("plot").onclick = () => {
-    listing = false;
-    renderDiagram();
-  };
-  $("list").onclick = () => {
-    listing = true;
-    renderDiagram();
-  };
+  for (const key of ["mount", "plot", "list"]) {
+    $(key).onclick = () => {
+      viewMode = key;
+      renderDiagram();
+    };
+  }
   function info(graph) {
     const body = $("guideText");
     body.replaceChildren();
@@ -897,7 +959,8 @@
     a.append(icon(el("i"), "external"));
     body.append(a);
     $("guide").showModal();
-    $("guide").scrollTop = graph ? Math.max(0, body.querySelectorAll("h3")[3].offsetTop - 80) : 0;
+    const section = $("mountainView").hidden ? 4 : 3;
+    $("guide").scrollTop = graph ? Math.max(0, body.querySelectorAll("h3")[section].offsetTop - 80) : 0;
   }
   $("guide").addEventListener("click", (e) => {
     if (e.target === $("guide")) $("guide").close();
@@ -922,7 +985,11 @@
     $("examples").replaceChildren();
     for (const [name, bt, s] of samples) {
       const b = el("button", t(name));
-      b.onclick = () => load(bt, s);
+      b.title = s;
+      b.onclick = () => {
+        if (name === "peakTwo" || name === "peakThree") viewMode = "mount";
+        load(bt, s);
+      };
       $("examples").append(b);
     }
     render();
@@ -940,7 +1007,21 @@
     store("theme", root.dataset.theme);
     theme();
   };
+  // Explicit example links use the fragment only. Editing the converter
+  // never writes a word into the browser history or a network request.
+  function openExample() {
+    const args = new URLSearchParams(location.hash.slice(1));
+    if (!args.has("y") && !args.has("bt")) return false;
+    const bt = !args.has("y");
+    const input = args.get(bt ? "bt" : "y");
+    if (!input || input.length > 8192) return false;
+    viewMode = "mount";
+    scrollToDiagram = true;
+    load(bt, input);
+    return true;
+  }
+  window.addEventListener("hashchange", openExample);
   theme();
   localize();
-  run();
+  if (!openExample()) run();
 })();
