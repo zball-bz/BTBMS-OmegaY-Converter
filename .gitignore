@@ -5,3 +5,8 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .DS_Store
+
+# Native and WebAssembly builds
+/build/
+/dist/
+node_modules/

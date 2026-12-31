@@ -1,12 +1,35 @@
 # BTBMS ↔ 弱 ω-Y
 
-**[下载完整研究包](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY-2026-12-30.zip)** · [单文件转换器](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY.pyz) · [中文证明稿 PDF](BTBMS-omegaY.zh-CN.pdf) · [离线阅读版](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY-reader.html) · [证明状态](STATUS.md)
+**[下载离线转换器 HTML](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-2026-12-31/BTBMS-OmegaY-offline.html)** · [静态网站 ZIP](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-2026-12-31/BTBMS-OmegaY-web.zip) · [独立 C++ 源码包](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/web-2026-12-31/BTBMS-OmegaY-cpp.zip) · [网页部署指南](web/DEPLOY.md)
+
+下载 HTML 后用浏览器打开即可换算，无需安装。在线托管请解压静态网站 ZIP，保留入口和同级资源目录。
+
+**[Python 研究快照](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY-2026-12-30.zip)** · [Python 单文件程序](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY.pyz) · [中文证明稿 PDF](BTBMS-omegaY.zh-CN.pdf) · [论文离线阅读版](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/download/snapshot-2026-12-30/BTBMS-omegaY-reader.html) · [证明状态](STATUS.md)
 
 将**无提取弱岩浆规则下的标准 ω-Y 词**与严格低于 `M = (0)(1^(2,2)(3))` 的普通标准 BTBMS 表双向换算。对应的目标是两项在各自完整标准序中具有相同的秩。两边同号的基本列支点可以不同。
 
 Bidirectional conversion between standard weak ω-Y words (weak magma, no extraction) and standard BTBMS terms strictly below `M`. The proposed correspondence preserves ordinal rank. The mathematical argument is a draft in Chinese, pending independent review.
 
-## 试算一对
+## C++ 和浏览器版
+
+用 C++20 重写了通用双向换算和次数压缩。网页将同一计算库通过 Emscripten 编译为 WebAssembly，在独立 Worker 中运行，输入留在浏览器本地。可以交换方向、选择排版或文本、检查 ω-Y 的祖先地址，也能直接输入 `M[2][1][1]` 等取支路径。
+
+![浏览器中的 BTBMS 与弱 ω-Y 转换器](web/preview.png)
+
+- [原生程序、C++ 接口及复算](cpp/README.md)
+- [网页版构建、离线运行和 zball.io 子目录部署](web/DEPLOY.md)
+- [C++、WebAssembly 与浏览器复核记录](evidence/CPP_WEB.md)
+
+~~~bash
+cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
+cmake --build build/native --parallel 4
+build/native/btbms general "1,4,17,18,2,6,23,38,43"
+build/native/btbms general-bt "M[1]" --json
+~~~
+
+装好 Emscripten SDK 和 Boost 头文件后，运行 `bash tools/build_web.sh`。生成的 `dist/BTBMS-OmegaY-offline.html` 可直接双击，`dist/BTBMS-OmegaY-web.zip` 用于静态托管。[Python 研究快照](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/tag/snapshot-2026-12-30)保留了上次发布的完整论文和数据。
+
+## 用 Python 试算一对
 
 只需 Python 3.10 或更高版本的标准库。在仓库根目录运行下列命令。若只下载了单文件程序，把 `convert.py` 换成 `BTBMS-omegaY.pyz`。
 

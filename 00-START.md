@@ -1,6 +1,8 @@
 # BTBMS 与弱 ω-Y 双向换算
 
-本快照整理于 2026 年 12 月 30 日（悉尼）。先解压整个目录。读论文不需要 Python，运行换算器只需 Python 3.10 或更新版本的标准库。
+2026 年 12 月 31 日新增 [C++ 转换器](cpp/README.md)与[可部署的网页和单文件离线版](web/DEPLOY.md)。可在[网页发布页](https://github.com/zball-bz/BTBMS-OmegaY-Converter/releases/tag/web-2026-12-31)直接下载。
+
+以下是 2026 年 12 月 30 日（悉尼）整理的 Python 研究快照。先解压整个目录。读论文不需要 Python，运行换算器只需 Python 3.10 或更新版本的标准库。
 
 ## 从哪里开始
 

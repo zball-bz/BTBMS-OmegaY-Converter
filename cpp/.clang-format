@@ -1,0 +1,7 @@
+BasedOnStyle: LLVM
+ColumnLimit: 106
+IndentWidth: 4
+AllowShortFunctionsOnASingleLine: Inline
+PointerAlignment: Left
+ReferenceAlignment: Pointer
+BreakBeforeBraces: Attach
